@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        .header {
+                border-bottom: 1px solid #e8e3e3;
+    background: #8B191B;
+    color: white;
+    text-align: left;
+    padding: 8px 22px;
+    font-size: 14px;
+
+
+}
+.header a{
+    color: white;
+    margin-left: 10px;
+    text-decoration: none;
+}
+.sub-header {
+    display: flex;
+    margin-top: 0px;
+    align-items: center;
+    background-color: #fff;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ccc;
+}
+.sub-header a { 
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+
+    
+}
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* dropdown styles for E-Library */
+.nav-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.dropdown {
+  position: relative;
+  /* keep the same spacing as other links */
+}
+.dropdown-toggle {
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  
+}
+.dropdown-toggle .fa-caret-down {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* hidden dropdown menu */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #fff;
+  min-width: 200px;
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 6px;
+  z-index: 50;
+  padding: 6px 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+  transform-origin: top left;
+}
+.dropdown-menu a {
+  display: block;
+  padding: 8px 14px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+.dropdown-menu a:hover {
+  background: #f6f6f6;
+  color: #8B191B;
+}
+
+/* show on hover for pointer devices */
+.dropdown:hover .dropdown-menu,
+.dropdown.open .dropdown-menu {
+  display: block;
+}
+
+/* small animation */
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.dropdown:hover .dropdown-menu,
+.dropdown.open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* mobile: make dropdown full width under nav container */
+@media (max-width: 600px) {
+  .sub-header { flex-wrap: wrap; gap: 8px; }
+  .nav-links { width: 100%; justify-content: flex-end; gap: 10px; }
+  .dropdown-menu { left: auto; right: 0; min-width: 160px; }
+}
+
+/* Slideshow container */
+.slideshow-container {
+  width: 100%;
+  max-width: none;
+  position: relative;
+  margin: auto;
+  height: 744px; /* fixed effective height requested */
+  overflow: hidden;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  background-color: #8B191B;
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.4s ease;
+  border: none; /* avoid outer border so inner inset border is visible */
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,1); /* white inner border */
+  user-select: none;
+  z-index: 5;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 30px 30px 30px 30px;
+
+
+}
+.prev {
+  left: 0;
+  border-radius: 30px 30px 30px 30px;
+  
+}
+
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+/* ensure slides and images fill the fixed height while keeping aspect ratio */
+.mySlides { display: none; height: 744px; }
+.mySlides img {
+  width: 100%;
+  height: 633px;
+  object-fit: cover; /* crop/cover the area effectively */
+  display: block;
+}
+
+/* Overlay box shown on top of the first slide (translucent to the image) */
+.mySlides { position: relative; }
+.slide-overlay {
+  position: absolute;
+  justify-content: right;
+  right: 40px;
+  top: 40px;
+  background: rgba(0,0,0,0.45); /* translucent box so the image shows through */
+  color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 1px;
+  max-width: 520px;
+  z-index: 4;
+
+}
+.slide-overlay h2 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.slide-overlay p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  opacity: 0.95;
+}
+.slide-overlay .know-more {
+  display: inline-block;
+  color: #ffffff;
+  background-color: #8B191B;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 4px;
+  justify-items: right;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.slide-overlay .know-more:hover {
+  background-color: #08CCB1; /* hover color requested */
+}
+
+/* On smaller screens, decrease text size */
+@media only screen and (max-width: 300px) {
+  .prev, .next,.text {font-size: 11px}
+}
+.search-bar .search-box {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  
+}
+
+.search-bar {
+  margin-top: -100px;
+  margin-left: 25%;
+  padding: 18px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #e8e3e3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  width: 900px;
+  max-width: calc(90vw - 50px);
+  position: relative;
+  z-index: 20; /* ensure it appears above the slideshow */
+}
+
+.search-box {
+  width: 900px;
+  max-width: 70vw;
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+
+
+.search-box input[type="text"] {
+  width: 100%;
+  padding: 10px 44px 10px 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+/* icon/button placed inside the boxed area */
+.search-box .search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #8B191B;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* keep accessibility focus visible */
+.search-box input[type="text"]:focus,
+.search-box .search-btn:focus {
+  outline: 2px solid rgba(139,25,27,0.15);
+  outline-offset: 2px;
+}
+
+/* responsive tweak */
+@media (max-width: 600px) {
+  .search-box { width: 100%; }
+  .search-bar { margin-left: 10px; margin-right: 10px; margin-top: -80px; } /* keep mobile spacing */
+}
+
+/* boxed dropdown link style (white box, brand color text) */
+.boxed-dropdown .dropdown-toggle {
+  background: #fff;
+  color: #8B191B;
+  border: 1px solid #e4e4e4;
+  padding: 8px 16px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 400px;
+}
+
+/* two dropdowns requested to be flex */
+.flex-dropdown .dropdown-toggle {
+  
+  align-items: center;
+}
+.Course {
+  height: 250px;
+}
+/* dropdown menu styled as a box to match the main link */
+.boxed-dropdown .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 6px;
+  z-index: 60;
+  padding: 6px 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+  transform-origin: top left;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.boxed-dropdown .dropdown-menu a {
+  display: block;
+  padding: 8px 14px;
+  color: #8B191B;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.boxed-dropdown .dropdown-menu a:hover {
+  background: #f6f6f6;
+  color: #8B191B;
+}
+
+/* show on hover / when open */
+.boxed-dropdown:hover .dropdown-menu,
+.boxed-dropdown.open .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.accordion {
+    max-width: 900px;
+    margin: auto;
+}
+
+details {
+    margin-bottom: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+summary {
+    background: #a55656;
+    color: #fff;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    list-style: none;
+    position: relative;
+}
+
+/* Remove default arrow */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom arrow */
+summary::before {
+    content: "▶";
+    margin-right: 12px;
+    transition: transform 0.3s ease;
+}
+
+details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.contents {
+    background: whitesmoke;
+    padding: 10px 10px;
+}
+
+/* Nested dropdowns */
+.contents details summary {
+    background: #b56565;
+    margin: 8px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.contents p {
+    padding: 12px 30px;
+    color: #fff;
+    background: #a55656;
+}
+.Courses {
+  height: 300px;
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <p><i class="fa-solid fa-phone"></i> Call us : +250 788 320 688 , Help: +250 781 110 784 <i class="fa-regular fa-envelope"></i> E-mail : info@utb.ac.rw</p>
+    <div class="search-icon" style="float: right; margin-top: -34px;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+<a href="#">Login</a>
+        </div>
+    </div>
+
+<div class="sub-header">
+    <img src="logo-export-layouts.png" alt="UTB Logo" style="height: 80px; margin-left: 20px;">
+    <div class="nav-links" style="margin-left: auto;">
+    <a href="#">Home</a>
+    <a href="#">UTB MIS</a>
+    <a href="#">UTB Website</a>
+        <a href="#">INNODIP</a>
+        </div>
+    </div>
+
+<div class="slideshow-container">
+
+<div class="mySlides fade">
+  <img src="utb-1.jpgyle="width:100%">
+  <div class="slide-overlay">
+    <h2>A Campus Community Like No Other</h2>
+    <p>Students and Staff Working Together to Foster Growth, Innovation, and Lifelong Friendships.</p>
+    <a class="know-more" href="#" style="float: right;">Know more</a>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-2.jpg" style="width:100%">
+   <div class="slide-overlay">
+    <h2>Learning in Nature’s Classroom</h2>
+    <p>Hands-On Experience for Tourism Students Exploring Adventure and Eco-Friendly Travel.</p>
+    <a class="know-more" href="#" style="float: right;">Know more</a>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-3.jpg" style="width:100%">
+  <div class="slide-overlay">
+    <h2>Training Eyes for Adventure</h2>
+    <p>ourism Students Discover Nature’s Secrets While Mastering Skills for a Career in Exploration and Hospitality.</p>
+    <a class="know-more" href="#"style="float: right;">Know more</a>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-4.jpg" style="width:100%;">
+  <div class="slide-overlay" style="left: 70px;">
+    <h2>Crafting Culinary Expertise</h2>
+    <p>HRM Students Gaining Hands-On Experience in Culinary Arts and Hospitality Management.</p>
+    <a class="know-more" href="#">Know more</a>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-5.jpg" style="width:100%">
+  <div class="slide-overlay" style="left: 70px;">
+    <h2>A Stroll Through Knowledge</h2>
+    <p>Students at Rubavu Campus Embrace Learning, Friendship, and a Journey Towards Success.</p>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-6.jpg" style="width:100%">
+   <div class="slide-overlay" style="left: 70px;">
+    <h2>Empowered Through Technology</h2>
+    <p>Dedicated to Learning and Growth in a Dynamic, Digital Environment.</p>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-7.jpg" style="width:100%">
+   <div class="slide-overlay" style="left: 70px;">
+    <h2>Reading, Reflecting, Growing</h2>
+    <p>The Library: A Place to Cultivate Knowledge, Curiosity, and Lifelong Learning.</p>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-8.jpg" style="width:100%">
+   <div class="slide-overlay" style="left: 70px;">
+    <h2>A Heritage of Harmony</h2>
+    <p>Honoring Tradition, Building Unity—A Celebration of Culture at the Heart of Our Campus.</p>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-9.jpg" style="width:100%">
+   <div class="slide-overlay" style="left: 70px;">
+    <h2>Welcome to Kigali Campus</h2>
+    <p>Nestled in Rebero, Experience Education Surrounded by Nature and Breathtaking Views of Kigali.</p>
+  </div>
+</div>
+
+<div class="mySlides fade">
+  <img src="utb-10.jpeg" style="width:100%">
+  <div class="slide-overlay">
+    <h2>Welcome to UTB</h2>
+    <p>Explore a Supportive Learning Environment, Diverse Academic Programs, and Endless<BR>Opportunities for Personal and Professional Growth.</p>
+    <a class="know-more" href="#" style="float: right;">Know more</a>
+  </div>
+</div>
+
+<a class="prev" onclick="plusSlides(-1)">❮</a>
+<a class="next" onclick="plusSlides(1)">❯</a>
+
+</div>
+<br>
+
+<script>
+let slideIndex = 1;
+let slideInterval = null;
+const SLIDE_DELAY = 4000; // 4 seconds
+
+// show initial slide and start autoplay
+showSlides(slideIndex);
+startSlideShow();
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+  restartSlideShow();
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+  restartSlideShow();
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (slides.length === 0) return;
+  if (n > slides.length) { slideIndex = 1; }
+  if (n < 1) { slideIndex = slides.length; }
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  // safely clear dot active classes only if dots exist
+  if (dots.length > 0) {
+    for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+    }
+  }
+  slides[slideIndex - 1].style.display = "block";
+  if (dots.length > 0 && dots[slideIndex - 1]) {
+    dots[slideIndex - 1].className += " active";
+  }
+}
+
+function startSlideShow() {
+  if (slideInterval) return; // already running
+  slideInterval = setInterval(() => {
+    plusSlides(1);
+  }, SLIDE_DELAY);
+}
+
+function stopSlideShow() {
+  if (slideInterval) {
+    clearInterval(slideInterval);
+    slideInterval = null;
+  }
+}
+
+function restartSlideShow() {
+  stopSlideShow();
+  // keep a tiny delay so manual change is visible before next auto-advance
+  slideInterval = setInterval(() => {
+    plusSlides(1);
+  }, SLIDE_DELAY);
+}
+
+// Optional: pause on hover and resume on leave
+const container = document.querySelector('.slideshow-container');
+if (container) {
+  container.addEventListener('mouseover', () => { stopSlideShow(); });
+  container.addEventListener('mouseout', () => { startSlideShow(); });
+}
+
+/* replace the single-elib handler with a generic handler for all boxed dropdowns (touch/click support) */
+(function() {
+  const dropdowns = document.querySelectorAll('.boxed-dropdown, .dropdown'); // keep existing dropdown behavior
+  if (!dropdowns || dropdowns.length === 0) return;
+
+  dropdowns.forEach(dropdown => {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', function(e) {
+      // allow normal anchor behavior only if href points to real page
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+      const expanded = dropdown.classList.contains('open');
+      toggle.setAttribute('aria-expanded', String(expanded));
+    });
+  });
+
+  // close when clicking outside any dropdown
+  document.addEventListener('click', function(e) {
+    dropdowns.forEach(dd => {
+      if (!dd.contains(e.target)) {
+        const t = dd.querySelector('.dropdown-toggle');
+        dd.classList.remove('open');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // close with Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      dropdowns.forEach(dd => {
+        const t = dd.querySelector('.dropdown-toggle');
+        dd.classList.remove('open');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+})();
+</script>
+
+<div class="content">
+<div class="search-bar">
+  <div class="search-box" role="search" aria-label="Search courses">
+    <input type="text" placeholder="Search courses..." aria-label="Search courses" />
+    <button class="search-btn" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+</div>
+
+<div class="Course" style="background-color: whitesmoke; padding: 24px;">
+  <h1 style="color: #08CCB1; margin-left: 430px;">Course categories</h1>
+  <p style="margin-left: 85pc;">&gt; Expand All</p>
+
+  <!-- added: three boxed dropdown links (two are flex) -->
+  <div style="display: flex; gap:14px; margin-top:16px; align-items:flex-start; flex-wrap:wrap;">
+    <div class="dropdown boxed-dropdown flex-dropdown" id="course-levels-dropdown" style="margin-left: 430px;">
+      <a href="#" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">▸ Kigali Campus</a>
+      <div class="dropdown-menu" role="menu" aria-label="Kigali Campus menu">
+        <a href="#" role="menuitem">▸ 2024-2025 | January Intake</a>
+        <a href="#" role="menuitem">▸ 2024-2025 | May Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | September Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | January Intake</a>
+      </div>
+    </div>
+
+    <div class="dropdown boxed-dropdown flex-dropdown" id="course-depts-dropdown">
+      <a href="#" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">▸ Rubavu Campus</a>
+      <div class="dropdown-menu" role="menu" aria-label="Rubavu Campus menu">
+        <a href="#" role="menuitem">▸ 2024-2025 | January Intake</a>
+        <a href="#" role="menuitem">▸ 2024-2025 | May Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | September Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | January Intake</a>
+      </div>
+    </div>
+    
+    <div class="dropdown boxed-dropdown" id="course-format-dropdown" style="top: 5px; left: 430px;">
+      <a href="#" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">▸ Ruhango Campus</a>
+      <div class="dropdown-menu" role="menu" aria-label="Ruhango Campus menu">
+        <a href="#" role="menuitem">▸ 2024-2025 | January Intake</a>
+        <a href="#" role="menuitem">▸ 2024-2025 | May Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | September Intake</a>
+        <a href="#" role="menuitem">▸ 2025-2026 | January Intake</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="margin-left: 430px; margin-top: 60px;">
+   <h1 style="color: #08CCB1;">Site announcements</h1>
+   <fieldset style="width: 70%;">
+    <img src="images.jpg" alt="icon" width="50px" style="margin-left: -10px;">
+    <p style="font-size: 14px; color: #08CCB1; font-weight: 500; margin-left: 40px; margin-top: -50px;">INDUSTRIAL ATTACHMENT HANDBOOK</p>
+    <p  style="font-size: 15px; margin-left: 40px; margin-top: -15px;">by<a href="#" style="text-decoration: none;"> Ndatimana Samuel</a>- Friday, 25 April 2025, 10:04 AM</p>
+   <p style="font-size: 15px; font-weight: 500; margin-left: 40px;">OBJECTIVES OF INDUSTRIAL ATTACHMENT</p>
+  <p style="margin-left: 40px;"> Industrial Attachment will be carried out in two phases. All undergraduate students shall proceed
+for their first phase of Industrial Attachment during the third trimester of the second year for a
+minimum duration of three months on a full-time basis. The second phase of Industrial Attachment
+will be carried out during the second trimester of the third year for a minimum duration of three
+months on a full-time basis. At the end of the Industrial attachment the student trainee will make
+sure that he has maximized six hundred hours (600 hours) which will be verified in the Industrial
+Attachment Logbook.</p>
+<label style="font-weight: 500; margin-left: 40px;">Tag:</label>
+<a href="#" style="text-decoration: none; color: white; background-color: #008196 !important; border-radius: 8px; font-size: 13px;">handbook</a>
+<a href="#" style="text-decoration: none; color: white; background-color: #008196 !important; border-radius: 8px; font-size: 13px;">industrial attachment</a>
+<br>
+<i class="fa-regular fa-file"></i><a href="INDUSTRIAL ATTACHMENT HANDBOOK.pdf" style="text-decoration: none; color: black; font-size: 15px; margin-left: 40px;">industrial-attachment-handbook.pdf</a>
+<br>
+<a href="#" style="text-decoration: none; color: #8B191B; margin-left: 800px;">Permalink</a>
+<a href="#" style="text-decoration: none; color: #8B191B; margin-left: 636px;">Discuss This topic</a> (0 replies so far)
+</fieldset>
+
+   <fieldset style="width: 70%;">
+    <img src="images.jpg" alt="icon" width="50px" style="margin-left: -10px;">
+    <p style="font-size: 14px; color: #08CCB1; font-weight: 500; margin-left: 40px; margin-top: -50px;">INDUSTRIAL ATTACHMENT HANDBOOK</p>
+    <p  style="font-size: 15px; margin-left: 40px; margin-top: -15px;">by<a href="#" style="text-decoration: none;"> Ndatimana Samuel</a>- Friday, 25 April 2025, 10:04 AM</p>
+   <p style="font-size: 15px; font-weight: 500; margin-left: 40px;">INDUSTRIAL ATTACHMENT LOGBOOK</p>
+  <p style="margin-left: 40px;"> During an Industrial Attachment, one may have different learning experiences. These experiences tend to get mixed up, and therefore,
+fade away with time. The personal log book will help you benefit as much as possible from your Industrial Attachment. The student
+must record in the note book his or her daily experiences in the department or section where he or she is attached for the whole
+Industrial Attachment period.</p>
+<label style="font-weight: 500; margin-left: 40px;">Tag:</label>
+<a href="#" style="text-decoration: none; color: white; background-color: #008196 !important; border-radius: 8px; font-size: 13px;">handbook</a>
+<a href="#" style="text-decoration: none; color: white; background-color: #008196 !important; border-radius: 8px; font-size: 13px;">industrial attachment</a>
+<br>
+<i class="fa-regular fa-file"></i><a href="industrial-attachment-logbook.docx" style="text-decoration: none; color: black; font-size: 15px; margin-left: 40px;">INDUSTRIAL ATTACHMENT LOGBOOK.docx</a>
+<br>
+<a href="#" style="text-decoration: none; color: #8B191B; margin-left: 800px;">Permalink</a>
+<a href="#" style="text-decoration: none; color: #8B191B; margin-left: 636px;">Discuss This topic</a> (0 replies so far)
+</fieldset>
+   </div>
+
+   <div class="Courses" style="background-color: whitesmoke; padding: 24px; margin-top: 30px;">
+    <h1 style="color: #08CCB1; margin-left: 430px;">Course</h1>
+    <p style="margin-left: 85pc;">&gt; Expand all</p>
+    <div class="accordion">
+
+    <!-- Kigali Campus -->
+    <details>
+        <summary>Kigali Campus</summary>
+        <div class="contents">
+            <details>
+                <summary>2024–2025 | January Intake</summary>
+            </details>
+            <details>
+                <summary>2024–2025 | May Intake</summary>
+            </details>
+            <details>
+                <summary>2025–2026 | September Intake</summary>
+            </details>
+            <details>
+                <summary>2025–2026 | January Intake</summary>
+            </details>
+        </div>
+    </details>
+
+    <!-- Rubavu Campus -->
+    <details>
+        <summary>Rubavu Campus</summary>
+        <div class="contents">
+            <p>Intake details here</p>
+        </div>
+    </details>
+
+    <!-- Ruhango Campus -->
+    <details>
+        <summary>Ruhango Campus</summary>
+        <div class="contents">
+            <p>Intake details here</p>
+        </div>
+    </details>
+
+</div>
+!-- <section class="courses">
+  <h2>Available courses</h2>
+
+  <style>
+    .courses { padding: 40px; }
+
+  .courses h2 { color: #1abc9c; font-size: 32px; margin-bottom: 30px; } -->
+
+  /* layout: display course cards in a flexible row */
+  .course-container { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+
+  .course-card { border-radius: 6px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: #f5f5f5; flex: 0 0 260px; width: 260px; display: flex; flex-direction: column; }
+  .course-image { height: 160px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 18px; }
+  .course-image img { max-width: 100%; max-height: 100%; object-fit: cover; display: block; }
+  .course-title { background: #8b1a1a; color: white; padding: 12px; font-size: 15px; font-weight: bold; text-align: center; }
+  </style>
+
+  <!-- <div class="course-container">
+    <div class="course-card">
+      <div class="course-image">
+        <img src="download.jfif" alt="">
+      </div>
+      <div class="course-title">BM8323 - Research Methods in Business</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image">
+        <img src="download (1.jfif" alt="">
+      </div>
+      <div class="course-title">Organisational behavior and leadership</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Software engineering</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Data structure and algorithm</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>NO image</span></div>
+      <div class="course-title">TOURISM PRODUCT DEVELOPMENT</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Front office operations</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">system administration security</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">computer programing methodology</div>
+    </div>
+
+  </div> -->
+
+</section>
+<!-- <div class="course-container">
+  <div class="course-card">
+    <div class="image-box java-bg">
+        </div>
+    <div class="card-footer">
+      Advanced Object Oriented Programming with JAVA
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="image-box sysadmin-bg"></div>
+    <div class="card-footer">
+      System Administration and Security Management
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="image-box mining-bg"></div>
+    <div class="card-footer">
+      Business Data Mining and Data Warehousing
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="image-box csharp-bg"></div>
+    <div class="card-footer">
+      Event-driven Programming using C#
+    </div>
+  </div>
+</div> -->
+<style>
+/* Container to hold the cards in a row */
+.course-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f4f7f6; /* Light grey background like the photo */
+  font-family: sans-serif;
+}
+
+/* Individual Card Styling */
+.course-card {
+  flex: 1;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image section height and centering */
+.image-box {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* The dark maroon footer/title area */
+.card-footer {
+  background-color: #632a2a; /* The dark red from your image */
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: bold;
+  min-height: 60px; /* Ensures all footers are the same height */
+}
+
+/* Placeholder colors for the images */
+.java-bg { background-color: #111; }
+.sysadmin-bg { background-color: #ddd; }
+.mining-bg { background-color: #222; }
+.csharp-bg { background-color: #fff; }
+</style>
+<div class="slider-wrapper">
+  <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+  <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+  <div class="slider-window">
+    <div class="course-container" id="slider">
+      <div class="course-card">
+      <div class="course-image">
+        <img src="download.jfif" alt="">
+      </div>
+      <div class="course-title">BM8323 - Research Methods in Business</div>
+    </div>
+    <div class="course-card">
+      <div class="course-image">
+        <img src="download-1.jfif" alt="">
+      </div>
+      <div class="course-title">Organisational behavior and leadership</div>
+    </div>
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Software engineering</div>
+    </div> 
+    <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Data structure and algorithm</div>
+    </div>
+    <div class="course-card">
+      <div class="course-image"><span>NO image</span></div>
+      <div class="course-title">TOURISM PRODUCT DEVELOPMENT</div>
+    </div>
+     <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">Front office operations</div>
+    </div>
+     <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">system administration security</div>
+    </div>
+     <div class="course-card">
+      <div class="course-image"><span>no image</span></div>
+      <div class="course-title">computer programing methodology</div>
+    </div>
+
+
+      </div>
+  </div>
+
+</div>
+<style>
+  .slider-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.slider-window {
+  overflow: hidden; /* Hides cards that aren't in view */
+}
+
+.course-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out; /* Smooth sliding effect */
+  gap: 20px;
+}
+
+/* Button Styling */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 4px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.nav-btn:hover { background-color: #632a2a; }
+</style>
+<!-- <div class="slider-container">
+    <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+    <div class="slider-window">
+        <div class="course-track" id="slider">
+            <div class="course-card">
+                <img src="java-image.jpg" alt="Java">
+                <div class="card-label">Advanced Object Oriented Programming with JAVA</div>
+            </div>
+            <div class="course-card">
+                <img src="security.jpg" alt="Security">
+                <div class="card-label">System Administration and Security Management</div>
+            </div>
+            </div>
+    </div>
+</div> -->
+<style>
+  .slider-container {
+    position: relative; /* Essential for button placement */
+    width: 90%;
+    margin: 0 auto;
+}
+
+.slider-window {
+    overflow: hidden; /* Hides cards that go off-screen */
+    padding: 10px 0;
+}
+
+.course-track {
+    display: flex;
+    gap: 15px;
+    transition: transform 0.5s ease; /* Makes the sliding smooth */
+}
+
+.course-card {
+    min-width: 250px; /* Adjust based on how many cards you want visible */
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Button Styling */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centers buttons vertically */
+    background: rgba(43, 14, 14, 0.8); /* Dark maroon like your UI */
+    color: white;
+    border: none;
+    padding: 20px 10px;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 20px;
+}
+
+.prev { left: -30px; border-radius: 5px 0 0 5px; }
+.next { right: -30px; border-radius: 0 5px 5px 0; }
+
+.nav-btn:hover { background: #632a2a; }
+</style>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>MyWebsite</h3>
+      <p>Building modern websites with passion.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: info@utb.ac.rw</p>
+      <p>Phone: +250 781 110 784</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 MyWebsite | All Rights Reserved</p>
+  </div>
+</footer>
+<style>
+  .footer {
+  background-color: #690c0c;
+  color: #fff;
+  padding: 40px 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+  margin: 20px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  margin-bottom: 15px;
+  color: #f4f4f4;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 20px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+</style>
+</body>
+</html>
